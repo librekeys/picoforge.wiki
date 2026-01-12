@@ -51,6 +51,14 @@ libpcsclite1 pcscd pcsc-tools libhidapi-hidraw0 libsecret-1-0 \
 gstreamer1.0-plugins-base libavif16 libwebp7 libenchant-2-2
 ```
 
+- Arch:
+
+```bash
+sudo pacman -S webkit2gtk-4.1 gtk3 libsoup3 \
+pcsclite pcsc-tools hidapi libsecret \
+gst-plugins-base libavif libwebp enchant
+```
+
 ### Installation:
 
 - Download the DEB or RPM file from the [latest release](https://github.com/librekeys/picoforge/releases/latest).
@@ -60,6 +68,8 @@ gstreamer1.0-plugins-base libavif16 libwebp7 libenchant-2-2
 - Flatpaks are planned for future `BETA` versions of the apps.
 
 - Install the DEB or RPM files using command line or `gnome-software` application.
+
+- You must enable the Smart Card daemon service, or your pico-key will not be detected.
 
 - Run the application now.
 
