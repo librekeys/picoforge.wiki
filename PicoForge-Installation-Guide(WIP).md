@@ -14,6 +14,8 @@ Get-Service SCardSvr | Start-Service
 
 - App has not been tested by me on macos and I cannot debug for it ( as I do not have a mac ), if someone is ready to help me, just open an issue or message me on the discord server.
 
+- MacOS versions of the app have some issues right now, one of them being app stops responding when window is resized. While it can be fixed, I do not have access to a mac right now so contributions with the fixes are appreciated!
+
 - No additional setup required. PC/SC framework is built-in.
 
 ## Linux
@@ -21,6 +23,10 @@ Get-Service SCardSvr | Start-Service
 ### Dependencies:
 
 #### Some dependencies are required for app to run correctly on linux, install them using the following commands for your distro:
+
+> [!NOTE]
+> Not required for AppImage. Just make sure pcscd is enabled:
+> `sudo systemctl enable --now pcscd`
 
 - OpenSuse Tumbleweed:
 
@@ -61,9 +67,9 @@ gst-plugins-base libavif libwebp enchant
 
 ### Installation:
 
-- Download the DEB or RPM file from the [latest release](https://github.com/librekeys/picoforge/releases/latest).
+- Download the DEB, RPM or AppImage file from the [latest release](https://github.com/librekeys/picoforge/releases/latest).
 
-- AppImages do not work, either use DEBs or RPMs, or build from source.
+- AppImages do work, make sure you have `pcscd` installed and running for your distro for the app to work.
 
 - Flatpaks are planned for future `BETA` versions of the apps.
 
