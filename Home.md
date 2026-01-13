@@ -1,6 +1,13 @@
 # Welcome to the PicoForge Wiki
 
-**PicoForge** is a modern desktop application for configuring and managing **Pico FIDO** security keys.
+**PicoForge** is a modern desktop application for configuring and managing **Pico FIDO** security keys. Built with Rust, Tauri, and Svelte, it provides an intuitive interface for:
+
+- Reading device information and firmware details
+- Configuring USB VID/PID and product names
+- Adjusting LED settings (GPIO, brightness, driver)
+- Managing security features (secure boot, firmware locking) (WIP)
+- Real-time system logging and diagnostics
+- Support for multiple hardware variants and vendors
 
 ## Documentation Index
 
