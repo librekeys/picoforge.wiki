@@ -141,28 +141,19 @@ If you encounter dependency issues on your specific distribution, we highly reco
     distrobox enter picoforge
     ```
 
-3.  **Install Dependencies:**
-    Once inside the container (your terminal prompt usually changes), run:
+3.  **Install the Application:**
     ```bash
-    sudo dnf install webkit2gtk4.1 libsoup3 gtk3 \
-    pcsc-lite pcsc-tools hidapi libsecret \
-    gstreamer1-plugins-base libavif libwebp enchant2
+    sudo dnf copr enable lockedmutex/picoforge
+    sudo dnf install picoforge
     ```
 
-4.  **Install the Application:**
-    Download the **RPM** file from the releases page to your Downloads folder (which is usually accessible inside the container). Then install it:
-    ```bash
-    # Adjust the path if your downloads are elsewhere
-    sudo dnf install ~/Downloads/picoforge_*.rpm
-    ```
-
-5.  **Export to Host System:**
+4.  **Export to Host System:**
     This step creates a shortcut in your system's application menu so you can launch it like any other app.
     ```bash
     distrobox-export --app picoforge
     ```
 
-6.  **Launch:**
+5.  **Launch:**
     You can now find and launch "picoforge" from your application launcher.
 
 ### Option 4: Native Package
