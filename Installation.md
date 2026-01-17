@@ -24,7 +24,7 @@ Welcome to the official installation guide for PicoForge. This document will hel
 ## macOS
 
 > [!WARNING]
-> The macOS version of this application is currently in an experimental state. Users may experience issues, such as the window becoming unresponsive during resizing.
+> The macOS version of this application is tested rarely, while it does work fine, it might have some bugs that I have not experienced, feel free to report it on issues.
 > 
 > If you are a developer or user who can assist with testing and debugging on macOS, contributions are highly appreciated. Please check the Issues tab or join our Discord server.
 
@@ -48,7 +48,64 @@ Regardless of the installation method you choose below, your **host operating sy
 sudo systemctl enable --now pcscd
 ```
 
-### Option 1: AppImage (Simplest)
+### Option 1: [COPR Repository](https://copr.fedorainfracloud.org/coprs/lockedmutex/picoforge/) (Recommended for Fedora, openSUSE, and RHEL-based distros)
+
+[COPR](https://copr.fedorainfracloud.org/coprs/lockedmutex/picoforge/) is the recommended way of installing the application on Fedora, openSUSE, and RHEL-based distributions. This method ensures you get the latest release of the app on the same day it's published.
+
+#### Fedora
+
+##### Fedora Rawhide, 43, 42
+
+```bash
+sudo dnf copr enable lockedmutex/picoforge
+sudo dnf install picoforge
+```
+
+#### RHEL-based Distributions
+
+##### RHEL, CentOS, AlmaLinux, Rocky Linux (EPEL 10)
+
+```bash
+sudo dnf install dnf-plugins-core
+sudo dnf copr enable lockedmutex/picoforge
+sudo dnf install picoforge
+```
+
+#### openSUSE
+
+##### Tumbleweed
+
+```bash
+sudo zypper addrepo https://copr.fedorainfracloud.org/coprs/lockedmutex/picoforge/repo/opensuse-tumbleweed/lockedmutex-picoforge-opensuse-tumbleweed.repo
+sudo zypper refresh
+sudo zypper install picoforge
+```
+
+##### Leap 15.6
+
+```bash
+sudo zypper addrepo https://copr.fedorainfracloud.org/coprs/lockedmutex/picoforge/repo/opensuse-leap-15.6/lockedmutex-picoforge-opensuse-leap-15.6.repo
+sudo zypper refresh
+sudo zypper install picoforge
+```
+
+#### Post-Installation
+
+After installation, you can launch picoforge from your application menu or run:
+
+```bash
+picoforge
+```
+
+#### Troubleshooting
+
+If you encounter issues during installation:
+
+- **Fedora/RHEL**: Ensure EPEL repository is enabled for RHEL-based systems
+- **openSUSE**: Verify the repository URL matches your distribution version
+- For general issues, check the [project repository](https://github.com/librekeys/picoforge) or [report a bug](https://github.com/librekeys/picoforge/issues)
+
+### Option 2: AppImage (Simplest)
 
 The AppImage format contains most dependencies and runs on almost any Linux distribution.
 
@@ -62,7 +119,7 @@ The AppImage format contains most dependencies and runs on almost any Linux dist
 > [!NOTE]
 > If the AppImage does not start, check if you are missing FUSE (Filesystem in Userspace), which is required for AppImages on some newer distributions like Ubuntu 22.04+.
 
-### Option 2: Distrobox (Recommended for Compatibility)
+### Option 3: Distrobox
 
 If you encounter dependency issues on your specific distribution, we highly recommend using **Distrobox**. This method runs the application inside a stable Fedora environment while integrating it seamlessly with your desktop.
 
@@ -108,7 +165,7 @@ If you encounter dependency issues on your specific distribution, we highly reco
 6.  **Launch:**
     You can now find and launch "picoforge" from your application launcher.
 
-### Option 3: Native Package
+### Option 4: Native Package
 
 If you prefer to install the package directly on your system, please ensure you have installed all necessary dependencies for your specific distribution.
 
