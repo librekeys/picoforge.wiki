@@ -18,53 +18,53 @@ Welcome to the official installation guide for PicoForge. This document will hel
     Get-Service SCardSvr | Start-Service
     ```
 
-> [!IMPORTANT]
+> \[!IMPORTANT]
 > Please run the application as **Administrator**. This is often required for the application to correctly detect and interact with the hardware device.
 
 ## macOS
 
-> [!WARNING]
+> \[!WARNING]
 > The macOS version of this application is tested rarely, while it does work fine, it might have some bugs that I have not experienced, feel free to report it on issues.
-> 
+>
 > If you are a developer or user who can assist with testing and debugging on macOS, contributions are highly appreciated. Please check the Issues tab or join our Discord server.
 
 #### Setup Instructions:
 
-- Download the application from the [Latest Releases](https://github.com/librekeys/picoforge/releases/latest).
-- No additional driver setup is usually required as the PC/SC framework is built into macOS.
-  
-> [!IMPORTANT]
+*   Download the application from the [Latest Releases](https://github.com/librekeys/picoforge/releases/latest).
+*   No additional driver setup is usually required as the PC/SC framework is built into macOS.
+
+> \[!IMPORTANT]
 > Note on Security: Picoforge images are currently unsigned. You will need to manually authorize the application to run.
 
-1. Download the App: Get the latest version from the Releases Page.
+1.  Download the App: Get the latest version from the Releases Page.
 
-  + Apple Silicon (M1/M2/M3): Download the arm64 version for native performance.
-  + Intel Macs: Download the x64 version.
+*   Apple Silicon (M1/M2/M3): Download the arm64 version for native performance.
+*   Intel Macs: Download the x64 version.
 
-2. Authorization (Apple Silicon): Since the app is unsigned, choose one of the following methods to get it running on Apple Silicon:
+2.  Authorization (Apple Silicon): Since the app is unsigned, choose one of the following methods to get it running on Apple Silicon:
 
 #### Option A: The "Rosetta" Path (Easiest)
 
 If you prefer a GUI approach, you can run the Intel version via translation.
 
-+ Download the x64 image (e.g., picoforge_0.3.1_x64.dmg).
-+ Open the file. If prompted, agree to install Rosetta.
-+ Go to System Settings > Privacy & Security.
-+ Scroll down to the Security section and click "Open Anyway" for Picoforge.
+*   Download the x64 image (e.g., picoforge\_0.3.1\_x64.dmg).
+*   Open the file. If prompted, agree to install Rosetta.
+*   Go to System Settings > Privacy & Security.
+*   Scroll down to the Security section and click "Open Anyway" for Picoforge.
 
 #### Option B: The "Terminal" Path (Recommended for Performance)
 
 Use this to run the native arm64 version by stripping the "quarantine" flag.
 
-+ Download and extract the arm64 zip file to find picoforge.app.
-+ Open your Terminal and navigate to the folder containing the app.
-+ Run the following command to clear the extended attributes:
- 
-```
-xattr -cr picoforge.app
-```
+*   Download and extract the arm64 zip file to find picoforge.app.
+*   Open your Terminal and navigate to the folder containing the app.
+*   Run the following command to clear the extended attributes:
 
- + Right-click (or Control-click) the app and select Open.
+<!---->
+
+    xattr -cr picoforge.app
+
+*   Right-click (or Control-click) the app and select Open.
 
 ## Linux
 
@@ -80,10 +80,11 @@ Regardless of the installation method you choose below, your **host operating sy
 # Command may vary by distro, commonly:
 sudo systemctl enable --now pcscd
 ```
-To have the pcscd service, you may need to install pcsc-lite if it is not installed by default on your Linux distribution.
-- On Debian : `sudo apt install pcscd`
-- On NixOS, add this line in your /etc/nixos/configuration.nix : `services.pcscd.enable = true;`
 
+To have the pcscd service, you may need to install pcsc-lite if it is not installed by default on your Linux distribution.
+
+*   On Debian : `sudo apt install pcscd`
+*   On NixOS, add this line in your /etc/nixos/configuration.nix : `services.pcscd.enable = true;`
 
 ### Fedora
 
@@ -112,7 +113,7 @@ sudo dnf copr enable lockedmutex/picoforge
 sudo dnf install picoforge
 ```
 
-> [!NOTE]
+> \[!NOTE]
 > For EPEL 8, use `yum` instead of `dnf` if `dnf` is not available.
 
 **Troubleshooting**: Ensure the EPEL repository is enabled on your system.
@@ -170,6 +171,7 @@ sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0 libsoup-3.0-0 \
 libpcsclite1 pcscd pcsc-tools libhidapi-hidraw0 libsecret-1-0 \
 gstreamer1.0-plugins-base libavif16 libwebp7 libenchant-2-2
 ```
+
 </details>
 
 ```bash
@@ -195,7 +197,7 @@ AppImage is the recommended way to run PicoForge on unsupported distributions. T
     ./picoforge_*.AppImage
     ```
 
-> [!NOTE]
+> \[!NOTE]
 > If the AppImage does not start, check if you are missing FUSE (Filesystem in Userspace), which is required for AppImages on some newer distributions like Ubuntu 22.04+.
 
 ##### Managing AppImages with Gear Lever

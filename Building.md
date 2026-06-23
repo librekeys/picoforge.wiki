@@ -2,11 +2,11 @@
 
 Before building, ensure you have the following requirements installed:
 
-- **[Rust](https://www.rust-lang.org/)** - System programming language (1.90+)
-- **PC/SC Middleware**:
-  - Linux: `pcscd` (usually pre-installed)
-  - macOS: Built-in
-  - Windows: Built-in
+*   **[Rust](https://www.rust-lang.org/)** - System programming language (1.90+)
+*   **PC/SC Middleware**:
+    *   Linux: `pcscd` (usually pre-installed)
+    *   macOS: Built-in
+    *   Windows: Built-in
 
 ## Building from Source
 
@@ -52,7 +52,7 @@ Or simply build it and link to the current directory:
 nix build github:librekeys/picoforge
 ```
 
-> [!TIP]
+> \[!TIP]
 > You can use our binary cache to save build time by allowing Nix to set extra-substitutes.
 
 #### b. without Flakes
